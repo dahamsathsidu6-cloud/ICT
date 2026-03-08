@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ICT Class - Advanced Level ICT Center in Negombo</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        /* Animated Background Elements */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            opacity: 0.15;
+            filter: blur(40px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #00a8ff, #0066cc);
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #ff3333, #ff6b6b);
+            top: 50%;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #9d4edd, #7209b7);
+            bottom: -50px;
+            left: 10%;
+            animation-delay: 4s;
+        }
+
+        .blob-4 {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #00d4ff, #00f5ff);
+            bottom: 20%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .blob-5 {
+            width: 320px;
+            height: 320px;
+            background: linear-gradient(135deg, #ff006e, #ff1493);
+            top: 30%;
+            left: 5%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-40px) translateX(-10px);
+            }
+            75% {
+                transform: translateY(-20px) translateX(20px);
+            }
+        }
+
+        /* Glassmorphism Navigation Bar */
+        nav {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(0, 168, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 75px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00a8ff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo::before {
+            content: "🎓";
+            font-size: 32px;
+        }
+
+        nav ul li {
+            margin: 0 25px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: #00d4ff;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00a8ff, #00d4ff, #ff006e);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-login {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, rgba(0, 168, 255, 0.2), rgba(0, 212, 255, 0.2));
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #00a8ff, #00d4ff);
+            color: #0f0f1e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 168, 255, 0.3);
+        }
+
+        .btn-signup {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #ff3333, #ff006e);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-signup:hover {
+            background: linear-gradient(135deg, #ff006e, #ff1493);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 0, 110, 0.4);
+        }
+
+        .user-info {
+            color: #00d4ff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-logout {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #ff3333, #ff006e);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 51, 51, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 50px 120px;
+            text-align: center;
+            margin-top: 70px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00a8ff, #00d4ff, #ff006e, #ff3333);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #b0d4ff;
+            animation: slideUp 0.8s ease 0.2s both;
+            line-height: 1.8;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+
+        .btn-primary {
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #00a8ff, #00d4ff);
+            color: #0f0f1e;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 168, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 168, 255, 0.5);
+        }
+
+        .btn-secondary {
+            padding: 18px 45px;
+            background: linear-gradient(135deg, rgba(255, 51, 51, 0.2), rgba(255, 0, 110, 0.2));
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #ff3333, #ff006e);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 51, 51, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 50px;
+            background: rgba(26, 26, 46, 0.4);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+            margin: 50px 0;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 168, 255, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00a8ff, #00d4ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(255, 51, 51, 0.1));
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(0, 168, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 168, 255, 0.2);
+            border-color: #00d4ff;
+            background: linear-gradient(135deg, rgba(0, 168, 255, 0.2), rgba(0, 212, 255, 0.2));
+        }
+
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00d4ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card p {
+            color: #b0d4ff;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Marks Analyzer Section */
+        .marks-analyzer {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(157, 78, 221, 0.1));
+            position: relative;
+            z-index: 2;
+            margin: 50px 0;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+        }
+
+        .analyzer-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .input-section {
+            background: rgba(26, 26, 46, 0.4);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .input-section h3 {
+            color: #00d4ff;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #b0d4ff;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 168, 255, 0.1);
+            border: 2px solid rgba(0, 168, 255, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            background: rgba(0, 168, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 168, 255, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: #666;
+        }
+
+        .btn-add-mark {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00a8ff, #00d4ff);
+            color: #0f0f1e;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-add-mark:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 168, 255, 0.3);
+        }
+
+        .marks-list {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .mark-item {
+            background: rgba(0, 168, 255, 0.1);
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #b0d4ff;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .mark-item .subject {
+            font-weight: 600;
+        }
+
+        .mark-item .mark {
+            background: #00d4ff;
+            color: #0f0f1e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .btn-remove {
+            background: #ff3333;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            background: #ff006e;
+        }
+
+        .chart-section {
+            background: rgba(26, 26, 46, 0.4);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+            backdrop-filter: blur(10px);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-container {
+            width: 100%;
+            position: relative;
+            height: 350px;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .chart-toggle-btn {
+            padding: 8px 16px;
+            background: rgba(0, 168, 255, 0.2);
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .chart-toggle-btn.active {
+            background: #00d4ff;
+            color: #0f0f1e;
+        }
+
+        .chart-toggle-btn:hover {
+            background: #00d4ff;
+            color: #0f0f1e;
+            transform: translateY(-2px);
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(255, 51, 51, 0.1));
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+        }
+
+        .stat-box .label {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .stat-box .value {
+            color: #00d4ff;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* Past Papers Section */
+        .past-papers {
+            padding: 100px 50px;
+            background: rgba(26, 26, 46, 0.4);
+            position: relative;
+            z-index: 2;
+            margin: 50px 0;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 168, 255, 0.1);
+        }
+
+        .papers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .paper-card {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.2), rgba(255, 20, 147, 0.1));
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .paper-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 168, 255, 0.2);
+            border-color: #00d4ff;
+        }
+
+        .paper-card h4 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .paper-info {
+            color: #b0d4ff;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .paper-description {
+            color: #999;
+            font-size: 13px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff3333, #ff006e);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 51, 51, 0.3);
+        }
+
+        .paper-tag {
+            display: inline-block;
+            background: rgba(0, 168, 255, 0.2);
+            color: #00d4ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, rgba(146, 78, 221, 0.1), rgba(255, 20, 147, 0.1));
+            position: relative;
+            z-index: 2;
+            border-radius: 20px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            margin: 50px 0;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-item {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.2), rgba(255, 20, 147, 0.1));
+            padding: 35px;
+            border-radius: 12px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .course-item:nth-child(1) {
+            border-left-color: #00a8ff;
+        }
+
+        .course-item:nth-child(2) {
+            border-left-color: #ff006e;
+        }
+
+        .course-item:nth-child(3) {
+            border-left-color: #9d4edd;
+        }
+
+        .course-item:nth-child(4) {
+            border-left-color: #ff3333;
+        }
+
+        .course-item:nth-child(5) {
+            border-left-color: #00d4ff;
+        }
+
+        .course-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 168, 255, 0.2);
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.3), rgba(255, 20, 147, 0.2));
+        }
+
+        .course-item h4 {
+            background: linear-gradient(135deg, #00d4ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .course-item p {
+            color: #b0d4ff;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 50px;
+            background: rgba(26, 26, 46, 0.4);
+            position: relative;
+            z-index: 2;
+            margin: 50px 0;
+            border-radius: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(157, 78, 221, 0.1));
+            border: 1px solid rgba(0, 168, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00a8ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #b0d4ff;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 50px;
+            background: linear-gradient(135deg, #00a8ff, #ff006e);
+            text-align: center;
+            border-radius: 20px;
+            margin: 50px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        /* Modal Styles */
+        #loginModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1500;
+            display: none;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 15, 30, 0.7);
+            z-index: 1501;
+        }
+
+        .modal-content {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 26, 46, 0.98);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 168, 255, 0.15);
+            z-index: 1502;
+            min-width: 320px;
+            max-width: 90vw;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+        }
+
+        .close-btn {
+            font-size: 28px;
+            color: #00d4ff;
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #ff006e;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 18px;
+            color: #00d4ff;
+            font-size: 24px;
+        }
+
+        .modal-action-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #00a8ff, #00d4ff);
+            border: none;
+            border-radius: 8px;
+            color: #0f0f1e;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 168, 255, 0.3);
+        }
+
+        .modal-links {
+            margin-top: 18px;
+            color: #b0d4ff;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .modal-links a {
+            color: #00a8ff;
+            text-decoration: none;
+            margin: 0 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-links a:hover {
+            color: #ff006e;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 13px;
+            border-radius: 7px;
+            border: 1.5px solid #00d4ff;
+            background: rgba(0, 168, 255, 0.08);
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: #ff006e;
+            background: rgba(0, 168, 255, 0.15);
+            box-shadow: 0 0 15px rgba(0, 168, 255, 0.3);
+        }
+
+        .modal-content input::placeholder {
+            color: #666;
+        }
+
+        .modal-content form {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 15, 30, 0.8);
+            backdrop-filter: blur(10px);
+            color: #b0d4ff;
+            padding: 60px 50px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 168, 255, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        footer h3 {
+            background: linear-gradient(135deg, #00a8ff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            color: #999;
+        }
+
+        .footer-links {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: #ff006e;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(0, 168, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        .contact-info {
+            margin: 20px 0;
+            color: #b0d4ff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 15px 0;
+            }
+
+            nav ul li {
+                margin: 8px 15px;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .hero {
+                padding: 120px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features, .courses, .stats, .cta-section, .marks-analyzer, .past-papers {
+                padding: 60px 20px;
+                margin: 30px 0;
+            }
+
+            .analyzer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            footer {
+                padding: 40px 20px;
+            }
+
+            .stats-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-controls {
+                flex-direction: column;
+            }
+
+            .chart-toggle-btn {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 22px 8px;
+                min-width: 90vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-decoration">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob blob-5"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="#home" class="logo">AI ICT Class</a></li>
+            <li style="flex: 1;"></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#analyzer">Analyzer</a></li>
+            <li><a href="#papers">Past Papers</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="nav-right" id="navAuth">
+                <button class="btn-login" id="loginBtn">Login</button>
+                <button class="btn-signup">Enroll Now</button>
+            </li>
+            <li class="nav-right" id="navUser" style="display: none;">
+                <div class="user-info">
+                    <span id="userGreeting">Welcome!</span>
+                    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>AI ICT Class</h1>
+        <p>Step into AI ICT Class, the leading Advanced Level ICT center in Negombo! We specialize in preparing students for success in their Advanced Level ICT studies and beyond. Our experienced instructors provide in-depth lessons in programming, database management, networking, web development, and modern digital technologies. With practical projects, exam-oriented guidance, and a supportive learning environment, students gain the skills and confidence to excel academically and in the tech world. Join AI ICT Class and take your ICT knowledge to the next level!</p>
+        <div class="cta-buttons">
+            <button class="btn-primary" onclick="scrollToAnalyzer()">Try Marks Analyzer</button>
+            <button class="btn-secondary" onclick="scrollToPapers()">Download Past Papers</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why AI ICT Class Stands Out?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Experienced Instructors</h3>
+                <p>Learn from seasoned ICT professionals with years of industry experience and a passion for teaching.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Practical Learning</h3>
+                <p>Hands-on projects and real-world scenarios prepare you for actual tech challenges and careers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Exam-Oriented Guidance</h3>
+                <p>Focused curriculum aligned with Advanced Level ICT requirements for guaranteed success.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Modern Technologies</h3>
+                <p>Stay current with the latest programming languages, web frameworks, and digital tools.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Supportive Community</h3>
+                <p>Join a community of passionate learners in a collaborative and encouraging environment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Excellence Track Record</h3>
+                <p>Proven success with students achieving high grades and advancing in their tech careers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marks Analyzer Section -->
+    <section class="marks-analyzer" id="analyzer">
+        <h2 class="section-title">📊 Marks Analyzer & Performance Tracker</h2>
+        <div class="analyzer-container">
+            <!-- Input Section -->
+            <div class="input-section">
+                <h3>Add Your Marks</h3>
+                <div class="input-group">
+                    <label for="subject">Subject/Topic</label>
+                    <input type="text" id="subject" placeholder="e.g., Programming, Database, Networking">
+                </div>
+                <div class="input-group">
+                    <label for="marks">Marks (0-100)</label>
+                    <input type="number" id="marks" min="0" max="100" placeholder="Enter marks">
+                </div>
+                <button class="btn-add-mark" onclick="addMark()">Add Mark</button>
+
+                <div class="marks-list">
+                    <div id="marksList"></div>
+                </div>
+
+                <div class="stats-summary">
+                    <div class="stat-box">
+                        <div class="label">Average</div>
+                        <div class="value" id="average">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Highest</div>
+                        <div class="value" id="highest">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Lowest</div>
+                        <div class="value" id="lowest">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Total Entries</div>
+                        <div class="value" id="total">0</div>
+                    </div>
+                </div>
+
+                <button class="btn-add-mark" onclick="clearAllMarks()" style="background: linear-gradient(135deg, #ff3333, #ff006e); margin-top: 15px;">Clear All Marks</button>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-section">
+                <div>
+                    <div class="chart-controls">
+                        <button class="chart-toggle-btn active" id="toggleAvgLineBtn" onclick="toggleAverageLine()">📍 Show Average Line</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="marksChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Papers Section -->
+    <section class="past-papers" id="papers">
+        <h2 class="section-title">📄 Download Past Papers</h2>
+        <div class="papers-grid">
+            <!-- Past Paper 1 -->
+            <div class="paper-card">
+                <h4>📋 2023 - Paper 1</h4>
+                <div class="paper-info">
+                    <span>Advanced Level ICT</span>
+                    <span>2023 March</span>
+                </div>
+                <p class="paper-description">Complete past paper for Advanced Level ICT 2023 March session with all sections and structured questions.</p>
+                <div>
+                    <span class="paper-tag">Full Paper</span>
+                    <span class="paper-tag">3 Hours</span>
+                </div>
+                <a href="#" class="download-btn" onclick="downloadPaper('2023_Paper1.pdf')">📥 Download PDF</a>
+            </div>
+
+            <!-- Past Paper 2 -->
+            <div class="paper-card">
+                <h4>📋 2023 - Paper 2</h4>
+                <div class="paper-info">
+                    <span>Advanced Level ICT</span>
+                    <span>2023 June</span>
+                </div>
+                <p class="paper-description">Complete past paper for Advanced Level ICT 2023 June session with comprehensive coverage of all topics.</p>
+                <div>
+                    <span class="paper-tag">Full Paper</span>
+                    <span class="paper-tag">3 Hours</span>
+                </div>
+                <a href="#" class="download-btn" onclick="downloadPaper('2023_Paper2.pdf')">📥 Download PDF</a>
+            </div>
+
+            <!-- Past Paper 3 -->
+            <div class="paper-card">
+                <h4>📋 2022 - Paper 1</h4>
+                <div class="paper-info">
+                    <span>Advanced Level ICT</span>
+                    <span>2022 March</span>
+                </div>
+                <p class="paper-description">Advanced Level ICT past paper from 2022 March with detailed questions on programming and databases.</p>
+                <div>
+                    <span class="paper-tag">Full Paper</span>
+                    <span class="paper-tag">3 Hours</span>
+                </div>
+                <a href="#" class="download-btn" onclick="downloadPaper('2022_Paper1.pdf')">📥 Download PDF</a>
+            </div>
+
+            <!-- Past Paper 4 -->
+            <div class="paper-card">
+                <h4>📋 2022 - Paper 2</h4>
+                <div class="paper-info">
+                    <span>Advanced Level ICT</span>
+                    <span>2022 June</span>
+                </div>
+                <p class="paper-description">Advanced Level ICT past paper from 2022 June covering networking, web development, and system analysis.</p>
+                <div>
+                    <span class="paper-tag">Full Paper</span>
+                    <span class="paper-tag">3 Hours</span>
+                </div>
+                <a href="#" class="download-btn" onclick="downloadPaper('2022_Paper2.pdf')">📥 Download PDF</a>
+            </div>
+
+            <!-- Past Paper 5 -->
+            <div class="paper-card">
+                <h4>📋 2021 - Paper 1</h4>
+                <div class="paper-info">
+                    <span>Advanced Level ICT</span>
+                    <span>2021 March</span>
+                </div>
+                <p class="paper-description">Advanced Level ICT past paper from 2021 March with detailed questions on all core ICT topics.</p>
+                <div>
+                    <span class="paper-tag">Full Paper</span>
+                    <span class="paper-tag">3 Hours</span>
+                </div>
+                <a href="#" class="download-btn" onclick="downloadPaper('2021_Paper1.pdf')">📥 Download PDF</a>
+            </div>
+
+            <!-- Past Paper 6 -->
+            <div class="paper-card">
+                <h4>📋 2021 - Paper 2</h4>
+                <div class="paper-info">
+                    <span>Advanced Level ICT</span>
+                    <span>2021 June</span>
+                </div>
+                <p class="paper-description">Advanced Level ICT past paper from 2021 June with comprehensive questions and detailed scenarios.</p>
+                <div>
+                    <span class="paper-tag">Full Paper</span>
+                    <span class="paper-tag">3 Hours</span>
+                </div>
+                <a href="#" class="download-btn" onclick="downloadPaper('2021_Paper2.pdf')">📥 Download PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <h2 class="section-title">Our Courses & Specializations</h2>
+        <div class="courses-grid">
+            <div class="course-item">
+                <h4>💾 Database Management</h4>
+                <p>Master SQL, relational databases, and advanced data management techniques for enterprise applications.</p>
+            </div>
+            <div class="course-item">
+                <h4>🌐 Web Development</h4>
+                <p>Learn HTML, CSS, JavaScript, and modern frameworks to build responsive and interactive web applications.</p>
+            </div>
+            <div class="course-item">
+                <h4>🔌 Networking & Systems</h4>
+                <p>Understand network architecture, protocols, and system administration for robust IT infrastructure.</p>
+            </div>
+            <div class="course-item">
+                <h4>🐍 Programming Fundamentals</h4>
+                <p>Master core programming concepts in Python, Java, and C++ with practical coding exercises.</p>
+            </div>
+            <div class="course-item">
+                <h4>🔒 Cybersecurity & Ethics</h4>
+                <p>Learn security best practices, ethical hacking basics, and data protection principles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <h2 class="section-title">Our Track Record</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Students Trained</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">A+ Grades</div>
+                <div class="stat-label">Average Student Performance</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Excel in ICT?</h2>
+        <p>Join hundreds of successful students who've transformed their futures with AI ICT Class</p>
+        <button class="btn-primary" style="background: white; color: #ff006e;">Enroll for Your First Class Today</button>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>AI ICT Class</h3>
+        <p>Leading Advanced Level ICT Center in Negombo</p>
+        <p style="color: #b0d4ff; margin: 20px 0;">Excellence in ICT Education</p>
+        
+        <div class="contact-info">
+            <p>📧 <strong>Email:</strong> info@aiictclass.lk</p>
+            <p>📱 <strong>Phone:</strong> +94 (31) 222-3456 | +94 77 123-4567</p>
+            <p>📍 <strong>Location:</strong> Main Street, Negombo, Sri Lanka</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#features">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#papers">Papers</a>
+            <a href="#privacy">Privacy</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI ICT Class. All rights reserved.</p>
+            <p>Excellence in Advanced Level ICT Education | Negombo, Sri Lanka</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal">
+        <div class="modal-overlay" onclick="closeLoginModal()"></div>
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">×</span>
+            
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <h2>Login to AI ICT Class</h2>
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="modal-action-btn">Login</button>
+            </form>
+            <div class="modal-links" id="formLinks">
+                <a href="#" onclick="showCreateAccount(event)">Create an account</a> |
+                <a href="#" onclick="showForgotPassword(event)">Forgot password?</a>
+            </div>
+
+            <!-- Create Account Form -->
+            <form id="createAccountForm" style="display:none;" onsubmit="handleCreateAccount(event)">
+                <h2>Create Your Account</h2>
+                <input type="text" id="createUsername" placeholder="Choose Username" required>
+                <input type="password" id="createPassword" placeholder="Choose Password" required>
+                <button type="submit" class="modal-action-btn">Create Account</button>
+            </form>
+            <div class="modal-links" id="createLinks" style="display:none;">
+                <a href="#" onclick="showLoginForm(event)">Back to Login</a>
+            </div>
+
+            <!-- Forgot Password Form -->
+            <form id="forgotPasswordForm" style="display:none;" onsubmit="handleForgotPassword(event)">
+                <h2>Reset Your Password</h2>
+                <input type="text" id="forgotUsername" placeholder="Enter Username" required>
+                <button type="submit" class="modal-action-btn">Get Password Hint</button>
+            </form>
+            <div class="modal-links" id="forgotLinks" style="display:none;">
+                <a href="#" onclick="showLoginForm(event)">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ AUTHENTICATION & USER MANAGEMENT ============
+        let loggedInUser = null;
+        let marksData = [];
+        let chart = null;
+        let showAverageLine = true;
+
+        // Open/Close Modal
+        document.getElementById('loginBtn').addEventListener('click', openLoginModal);
+
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+            showLoginFormOnly();
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        // Switch between forms
+        function showLoginFormOnly() {
+            document.getElementById('loginForm').style.display = '';
+            document.getElementById('createAccountForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+            document.getElementById('formLinks').style.display = '';
+            document.getElementById('createLinks').style.display = 'none';
+            document.getElementById('forgotLinks').style.display = 'none';
+        }
+
+        function showCreateAccount(e) {
+            e.preventDefault();
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('createAccountForm').style.display = '';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+            document.getElementById('formLinks').style.display = 'none';
+            document.getElementById('createLinks').style.display = '';
+            document.getElementById('forgotLinks').style.display = 'none';
+        }
+
+        function showForgotPassword(e) {
+            e.preventDefault();
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('createAccountForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = '';
+            document.getElementById('formLinks').style.display = 'none';
+            document.getElementById('createLinks').style.display = 'none';
+            document.getElementById('forgotLinks').style.display = '';
+        }
+
+        function showLoginForm(e) {
+            e.preventDefault();
+            showLoginFormOnly();
+        }
+
+        // Login Handler
+        function handleLogin(e) {
+            e.preventDefault();
+            let user = document.getElementById('loginUsername').value.trim();
+            let pass = document.getElementById('loginPassword').value;
+            let users = JSON.parse(localStorage.getItem('aiictclassUsers') || '{}');
+            
+            if (users[user] && users[user].password === pass) {
+                loggedInUser = user;
+                marksData = users[user].history || [];
+                updateDisplay();
+                updateNavigation();
+                closeLoginModal();
+                alert('✅ Welcome, ' + user + '! Your marks history has been loaded.');
+            } else {
+                alert('❌ Incorrect username or password.');
+            }
+        }
+
+        // Create Account Handler
+        function handleCreateAccount(e) {
+            e.preventDefault();
+            let user = document.getElementById('createUsername').value.trim();
+            let pass = document.getElementById('createPassword').value;
+            let users = JSON.parse(localStorage.getItem('aiictclassUsers') || '{}');
+            
+            if (!user || !pass) {
+                alert('❌ Please fill both fields.');
+                return;
+            }
+            
+            if (users[user]) {
+                alert('❌ Username already exists. Please choose another.');
+                return;
+            }
+            
+            users[user] = { password: pass, history: [] };
+            localStorage.setItem('aiictclassUsers', JSON.stringify(users));
+            alert('✅ Account created successfully! Please login now.');
+            showLoginFormOnly();
+            document.getElementById('loginUsername').focus();
+        }
+
+        // Forgot Password Handler
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            let user = document.getElementById('forgotUsername').value.trim();
+            let users = JSON.parse(localStorage.getItem('aiictclassUsers') || '{}');
+            
+            if (users[user]) {
+                alert('💡 Password hint for user "' + user + '": ' + users[user].password + '\n\n(In production, a secure reset link would be sent to your email)');
+                showLoginFormOnly();
+            } else {
+                alert('❌ Username not found in our records.');
+            }
+        }
+
+        // Logout Handler
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                loggedInUser = null;
+                marksData = [];
+                updateDisplay();
+                updateNavigation();
+                alert('✅ Logged out successfully.');
+            }
+        }
+
+        // Update Navigation UI
+        function updateNavigation() {
+            const navAuth = document.getElementById('navAuth');
+            const navUser = document.getElementById('navUser');
+            
+            if (loggedInUser) {
+                navAuth.style.display = 'none';
+                navUser.style.display = 'flex';
+                document.getElementById('userGreeting').textContent = '👤 ' + loggedInUser;
+            } else {
+                navAuth.style.display = 'flex';
+                navUser.style.display = 'none';
+            }
+        }
+
+        // ============ MARKS ANALYZER FUNCTIONALITY ============
+        function addMark() {
+            if (!loggedInUser) {
+                alert('⚠️ Please login first to save your marks.');
+                return;
+            }
+
+            const subject = document.getElementById('subject').value;
+            const marks = parseFloat(document.getElementById('marks').value);
+
+            if (!subject || isNaN(marks) || marks < 0 || marks > 100) {
+                alert('❌ Please enter a valid subject and marks (0-100)');
+                return;
+            }
+
+            marksData.push({ subject, marks });
+            updateUserHistory();
+            document.getElementById('subject').value = '';
+            document.getElementById('marks').value = '';
+            updateDisplay();
+        }
+
+        function removeMark(index) {
+            marksData.splice(index, 1);
+            updateUserHistory();
+            updateDisplay();
+        }
+
+        function clearAllMarks() {
+            if (confirm('Are you sure you want to clear all marks?')) {
+                marksData = [];
+                updateUserHistory();
+                updateDisplay();
+            }
+        }
+
+        function updateUserHistory() {
+            if (loggedInUser) {
+                let users = JSON.parse(localStorage.getItem('aiictclassUsers') || '{}');
+                if (users[loggedInUser]) {
+                    users[loggedInUser].history = marksData;
+                    localStorage.setItem('aiictclassUsers', JSON.stringify(users));
+                }
+            }
+        }
+
+        function toggleAverageLine() {
+            showAverageLine = !showAverageLine;
+            const btn = document.getElementById('toggleAvgLineBtn');
+            if (showAverageLine) {
+                btn.classList.add('active');
+                btn.textContent = '📍 Show Average Line';
+            } else {
+                btn.classList.remove('active');
+                btn.textContent = '📍 Hide Average Line';
+            }
+            updateChart();
+        }
+
+        function updateDisplay() {
+            // Update marks list
+            const marksList = document.getElementById('marksList');
+            marksList.innerHTML = marksData.length === 0 
+                ? '<p style="color: #999; text-align: center; padding: 20px;">No marks added yet. Login and add marks to get started!</p>'
+                : marksData.map((item, index) => `
+                <div class="mark-item">
+                    <div>
+                        <div class="subject">${item.subject}</div>
+                    </div>
+                    <div class="mark">${item.marks.toFixed(1)}</div>
+                    <button class="btn-remove" onclick="removeMark(${index})">Remove</button>
+                </div>
+            `).join('');
+
+            // Update statistics
+            if (marksData.length > 0) {
+                const marks = marksData.map(m => m.marks);
+                const average = (marks.reduce((a, b) => a + b, 0) / marks.length).toFixed(2);
+                const highest = Math.max(...marks).toFixed(2);
+                const lowest = Math.min(...marks).toFixed(2);
+
+                document.getElementById('average').textContent = average;
+                document.getElementById('highest').textContent = highest;
+                document.getElementById('lowest').textContent = lowest;
+                document.getElementById('total').textContent = marksData.length;
+
+                updateChart();
+            } else {
+                document.getElementById('average').textContent = '-';
+                document.getElementById('highest').textContent = '-';
+                document.getElementById('lowest').textContent = '-';
+                document.getElementById('total').textContent = '0';
+            }
+        }
+
+        function updateChart() {
+            const ctx = document.getElementById('marksChart').getContext('2d');
+            
+            if (chart) {
+                chart.destroy();
+            }
+
+            if (marksData.length === 0) {
+                chart = null;
+                return;
+            }
+
+            const subjects = marksData.map(m => m.subject);
+            const marks = marksData.map(m => m.marks);
+            const average = marksData.length > 0 ? marks.reduce((a, b) => a + b, 0) / marksData.length : 0;
+
+            const datasets = [{
+                label: 'Marks',
+                data: marks,
+                backgroundColor: marks.map((mark, i) => {
+                    if (mark >= 80) return 'rgba(0, 212, 255, 0.7)';
+                    if (mark >= 60) return 'rgba(157, 78, 221, 0.7)';
+                    if (mark >= 40) return 'rgba(255, 174, 0, 0.7)';
+                    return 'rgba(255, 51, 51, 0.7)';
+                }),
+                borderColor: marks.map((mark, i) => {
+                    if (mark >= 80) return '#00d4ff';
+                    if (mark >= 60) return '#9d4edd';
+                    if (mark >= 40) return '#ffae00';
+                    return '#ff3333';
+                }),
+                borderWidth: 2
+            }];
+
+            if (showAverageLine && marksData.length > 0) {
+                datasets.push({
+                    label: `Average: ${average.toFixed(2)}`,
+                    type: 'line',
+                    data: new Array(subjects.length).fill(average),
+                    borderColor: '#ff3333',
+                    backgroundColor: 'rgba(255, 51, 51, 0)',
+                    borderWidth: 3,
+                    borderDash: [5, 5],
+                    pointRadius: 0,
+                    fill: false,
+                    tension: 0
+                });
+            }
+
+            chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: subjects,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#b0d4ff',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(0, 168, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b0d4ff'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(0, 168, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b0d4ff'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Download Past Papers
+        function downloadPaper(filename) {
+            alert('📥 Thank you for your interest!\n\nThe past paper "' + filename + '" is ready for download.\n\n✉️ Note: Please contact your instructor to receive the actual PDF files.\n\nEmail: info@aiictclass.lk\nPhone: +94 (31) 222-3456');
+        }
+
+        // Navigation Scroll Functions
+        function scrollToAnalyzer() {
+            document.getElementById('analyzer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToPapers() {
+            document.getElementById('papers').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize on Load
+        window.addEventListener('load', () => {
+            updateDisplay();
+            updateNavigation();
+        });
+
+        // Allow Enter key to add mark
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && (e.target.id === 'subject' || e.target.id === 'marks')) {
+                addMark();
+            }
+        });
+    </script>
+</body>
+</html>
